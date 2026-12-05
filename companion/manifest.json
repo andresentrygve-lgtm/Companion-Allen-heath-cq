@@ -1,0 +1,38 @@
+{
+	"id": "allenheath-cq-utvidet",
+	"name": "Allen & Heath CQ (utvidet)",
+	"shortname": "cq-utvidet",
+	"description": "Utvidet styring av Allen & Heath CQ-miksere: status, variabler, fades, navn og presets",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/andresentrygve-lgtm/companion-allen-heath-cq.git",
+	"bugs": "https://github.com/andresentrygve-lgtm/companion-allen-heath-cq/issues",
+	"maintainers": [
+		{
+			"name": "andresentrygve-lgtm"
+		},
+		{
+			"name": "Leon Reucher (opprinnelig modul)"
+		}
+	],
+	"legacyIds": [],
+	"runtime": {
+		"type": "node22",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../index.js"
+	},
+	"manufacturer": "Allen & Heath",
+	"products": [
+		"CQ-12T",
+		"CQ-18T",
+		"CQ-20B"
+	],
+	"keywords": [
+		"allen",
+		"heath",
+		"cq",
+		"midi",
+		"mixer"
+	]
+}

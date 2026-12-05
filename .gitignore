@@ -1,0 +1,7 @@
+node_modules/
+yarn.lock
+/pkg
+/pkg.tgz
+.DS_Store
+.prettierrc*.tgz
+docs/*.pdf

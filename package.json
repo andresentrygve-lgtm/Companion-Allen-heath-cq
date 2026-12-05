@@ -1,0 +1,27 @@
+{
+	"name": "allenheath-cq-utvidet",
+	"version": "2.0.0-beta.1",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"test": "node --test test/*.test.js",
+		"build": "companion-module-build",
+		"check": "companion-module-check",
+		"lytt": "node tools/lytt.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/andresentrygve-lgtm/companion-allen-heath-cq.git"
+	},
+	"license": "MIT",
+	"dependencies": {
+		"@companion-module/base": "~1.11.0"
+	},
+	"devDependencies": {
+		"@companion-module/tools": "^2.8.0"
+	},
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"engines": {
+		"node": "^22"
+	}
+}
