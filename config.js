@@ -1,5 +1,68 @@
 import { Regex } from '@companion-module/base'
 
+import { CHANNELS, DEFAULT_NAMES, MAX_SCENES } from './names.js'
+
+const GROUP_TITLES = {
+	input: 'Navn på innganger',
+	fx: 'Navn på FX',
+	output: 'Navn på utganger',
+	dca: 'Navn på DCA',
+	mgrp: 'Navn på mute-grupper',
+}
+
+function nameFields() {
+	const fields = []
+	let lastGroup = null
+	for (const c of CHANNELS) {
+		if (c.group !== lastGroup) {
+			lastGroup = c.group
+			fields.push({ type: 'static-text', id: `hdr_${c.group}`, width: 12, label: GROUP_TITLES[c.group], value: '' })
+		}
+		fields.push({
+			type: 'textinput',
+			id: `name_${c.key}`,
+			label: `${c.key} (${c.title})`,
+			default: DEFAULT_NAMES[c.key] ?? '',
+			width: 3,
+		})
+	}
+	return fields
+}
+
+function sceneFields() {
+	const fields = [
+		{
+			type: 'static-text',
+			id: 'hdr_scenes',
+			width: 12,
+			label: 'Scenenavn',
+			value: 'Skriv navn på scenene dere bruker. Scener uten navn vises som «Scene N».',
+		},
+		{
+			type: 'number',
+			id: 'sceneCount',
+			label: 'Antall scenenavn-felter som vises',
+			tooltip: 'Bare for å gjøre listen kortere. Navn som allerede er skrevet beholdes.',
+			default: 20,
+			min: 0,
+			max: MAX_SCENES,
+			width: 6,
+		},
+	]
+	for (let n = 1; n <= MAX_SCENES; n++) {
+		fields.push({
+			type: 'textinput',
+			id: `scene_${n}`,
+			label: `Scene ${n}`,
+			default: '',
+			width: 3,
+			isVisible: (options, data) => Number(options.sceneCount ?? 20) >= data.n,
+			isVisibleData: { n },
+		})
+	}
+	return fields
+}
+
 export const ConfigFields = [
 	{
 		type: 'static-text',
@@ -48,10 +111,20 @@ export const ConfigFields = [
 		id: 'requestSpacing',
 		label: 'Pause mellom statusforespørsler ved tilkobling (ms)',
 		tooltip:
-			'Ved tilkobling spør modulen om ca. 410 verdier. Øk tallet hvis mikseren virker treg rett etter tilkobling.',
+			'Ved tilkobling spør modulen om ca. 400 verdier. Øk tallet hvis mikseren virker treg rett etter tilkobling.',
 		default: 20,
 		min: 5,
 		max: 500,
+		width: 6,
+	},
+	{
+		type: 'number',
+		id: 'fadeStepMs',
+		label: 'Tid mellom steg i fades (ms)',
+		tooltip: 'Lavere = jevnere fade, men flere meldinger til mikseren. 50 er et godt valg.',
+		default: 50,
+		min: 20,
+		max: 200,
 		width: 6,
 	},
 	{
@@ -62,4 +135,9 @@ export const ConfigFields = [
 		default: false,
 		width: 6,
 	},
+	...nameFields(),
+	...sceneFields(),
 ]
+
+// Felter som krever ny tilkobling når de endres
+export const CONNECTION_KEYS = ['host', 'port', 'autoReconnect', 'reconnectDelay', 'debugMidi']

@@ -1,29 +1,12 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 
-import { CqExtendedInstance } from '../instance.js'
+import { makeInstance } from './support.js'
 import { masterParam, muteParam, sendParam } from '../params.js'
 import { dbToValue } from '../protocol.js'
 import { createFakeCq } from '../tools/fake-cq.js'
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-
-// Lager en instans uten Companion: stubber metodene fra InstanceBase
-export function makeInstance() {
-	const inst = Object.create(CqExtendedInstance.prototype)
-	inst.vars = {}
-	inst.logs = []
-	inst.checked = []
-	inst.log = (level, msg) => inst.logs.push([level, msg])
-	inst.updateStatus = (s, m) => (inst.status = [s, m])
-	inst.setVariableDefinitions = (d) => (inst.varDefs = d)
-	inst.setVariableValues = (v) => Object.assign(inst.vars, v)
-	inst.setActionDefinitions = (a) => (inst.actions = a)
-	inst.setFeedbackDefinitions = (f) => (inst.feedbacks = f)
-	inst.setPresetDefinitions = (p) => (inst.presets = p)
-	inst.checkFeedbacks = (...ids) => inst.checked.push(...ids)
-	return inst
-}
 
 const run = (inst, id, options) => inst.actions[id].callback({ options })
 const fb = (inst, id, options) => inst.feedbacks[id].callback({ options })
