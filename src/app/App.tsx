@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { BookOpen, CircleHelp } from 'lucide-react';
+import { CircleHelp } from 'lucide-react';
 import { TabBar } from './TabBar';
 import { ThemeSync } from './ThemeSync';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -13,6 +13,7 @@ import { RecipesScreen } from '@/features/recipes/RecipesScreen';
 import { RecipeDetail } from '@/features/recipes/RecipeDetail';
 import { BakeScreen } from '@/features/bake/BakeScreen';
 import { StarterScreen } from '@/features/starter/StarterScreen';
+import { JournalScreen } from '@/features/journal/JournalScreen';
 import { Placeholder } from '@/features/Placeholder';
 
 const RecipeEdit = lazy(() => import('@/features/recipes/RecipeEdit').then((m) => ({ default: m.RecipeEdit })));
@@ -21,6 +22,8 @@ const PlanScreen = lazy(() => import('@/features/bake/PlanScreen').then((m) => (
 const BakeDetail = lazy(() => import('@/features/bake/BakeDetail').then((m) => ({ default: m.BakeDetail })));
 const BakeMode = lazy(() => import('@/features/bake/BakeMode').then((m) => ({ default: m.BakeMode })));
 const BakeGuideScreen = lazy(() => import('@/features/bake/BakeGuideScreen').then((m) => ({ default: m.BakeGuideScreen })));
+const JournalDetail = lazy(() => import('@/features/journal/JournalDetail').then((m) => ({ default: m.JournalDetail })));
+const CompareScreen = lazy(() => import('@/features/journal/CompareScreen').then((m) => ({ default: m.CompareScreen })));
 const ProfileScreen = lazy(() => import('@/features/profile/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 
 export default function App() {
@@ -63,7 +66,9 @@ export default function App() {
                 <Route path="/bake/modus/:id" element={<BakeMode />} />
                 <Route path="/bake/:id" element={<BakeDetail />} />
                 <Route path="/ddt" element={<DdtScreen />} />
-                <Route path="/dagbok" element={<Placeholder title="Dagbok" icon={BookOpen} text="Bilder, stjerner og notater fra hver bake." />} />
+                <Route path="/dagbok" element={<JournalScreen />} />
+                <Route path="/dagbok/sammenlign/:a/:b" element={<CompareScreen />} />
+                <Route path="/dagbok/:id" element={<JournalDetail />} />
                 <Route path="/oppskrifter" element={<RecipesScreen />} />
                 <Route path="/oppskrifter/:id" element={<RecipeDetail />} />
                 <Route path="/oppskrifter/:id/rediger" element={<RecipeEdit />} />
