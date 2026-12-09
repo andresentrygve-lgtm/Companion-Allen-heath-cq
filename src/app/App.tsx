@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { CircleHelp } from 'lucide-react';
 import { TabBar } from './TabBar';
 import { ThemeSync } from './ThemeSync';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -14,7 +13,6 @@ import { RecipeDetail } from '@/features/recipes/RecipeDetail';
 import { BakeScreen } from '@/features/bake/BakeScreen';
 import { StarterScreen } from '@/features/starter/StarterScreen';
 import { JournalScreen } from '@/features/journal/JournalScreen';
-import { Placeholder } from '@/features/Placeholder';
 
 const RecipeEdit = lazy(() => import('@/features/recipes/RecipeEdit').then((m) => ({ default: m.RecipeEdit })));
 const DdtScreen = lazy(() => import('@/features/bake/DdtScreen').then((m) => ({ default: m.DdtScreen })));
@@ -24,6 +22,7 @@ const BakeMode = lazy(() => import('@/features/bake/BakeMode').then((m) => ({ de
 const BakeGuideScreen = lazy(() => import('@/features/bake/BakeGuideScreen').then((m) => ({ default: m.BakeGuideScreen })));
 const JournalDetail = lazy(() => import('@/features/journal/JournalDetail').then((m) => ({ default: m.JournalDetail })));
 const CompareScreen = lazy(() => import('@/features/journal/CompareScreen').then((m) => ({ default: m.CompareScreen })));
+const HelpScreen = lazy(() => import('@/features/help/HelpScreen').then((m) => ({ default: m.HelpScreen })));
 const ProfileScreen = lazy(() => import('@/features/profile/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 
 export default function App() {
@@ -73,7 +72,7 @@ export default function App() {
                 <Route path="/oppskrifter/:id" element={<RecipeDetail />} />
                 <Route path="/oppskrifter/:id/rediger" element={<RecipeEdit />} />
                 <Route path="/profil" element={<ProfileScreen />} />
-                <Route path="/hjelp" element={<Placeholder title="Hjelp" icon={CircleHelp} back="/profil" text="Bulkheving, poke test, feilsøking og ordliste." />} />
+                <Route path="/hjelp" element={<HelpScreen />} />
                 <Route path="*" element={<TodayScreen />} />
               </Routes>
             </Suspense>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Eye, EyeOff, Flame, Plus, Thermometer, Timer as TimerIcon, X } from 'lucide-react';
+import { Check, CircleHelp, Eye, EyeOff, Flame, Plus, Thermometer, Timer as TimerIcon, X } from 'lucide-react';
 import { Button, Sheet, cx, spring } from '@/ui';
 import { currentIndex } from '@/domain/schedule';
 import { useWakeLock } from '@/lib/wakeLock';
@@ -174,6 +174,11 @@ function StepView({ bake, step, idx, now }: { bake: Bake; step: BakeStep; idx: n
       </div>
       <div className="mt-2 text-[1.0625rem] text-ink-2">{over ? 'over planen' : `igjen · ferdig ${clock(step.plannedEnd)}`}</div>
       {over && ['bulk', 'etterheving', 'mate'].includes(step.kind) && <div className="mt-3 text-[1rem] text-ink-2">Se på deigen – den bestemmer, ikke klokka.</div>}
+      {(step.kind === 'bulk' || step.kind === 'etterheving') && (
+        <Link to="/hjelp?del=heving" className="mt-4 inline-flex min-h-tap items-center gap-2 rounded-full px-3 text-[1rem] font-semibold text-accent active:opacity-60">
+          <CircleHelp className="size-5" /> {step.kind === 'bulk' ? 'Er bulken ferdig?' : 'Slik gjør du poke test'}
+        </Link>
+      )}
       {step.kind === 'steke' ? <BakeGuideMini bake={bake} /> : step.hint && <p className="mt-6 max-w-sm text-[1.0625rem] text-ink-2">{step.hint}</p>}
       {preheat && preheat.plannedStart - now < 3 * 3_600_000 && (
         <div className="mt-6 flex items-center gap-2 rounded-full bg-accent/12 px-4 py-2 text-[0.9375rem] font-semibold text-accent">

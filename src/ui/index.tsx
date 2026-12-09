@@ -274,7 +274,11 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cx('relative h-9 w-[3.75rem] shrink-0 rounded-full transition-colors', checked ? 'bg-accent' : 'bg-ink/15')}
+      className={cx(
+        'relative h-9 w-[3.75rem] shrink-0 rounded-full transition-colors',
+        'before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[""]', // større trykkflate (44 pt)
+        checked ? 'bg-accent' : 'bg-ink/15',
+      )}
     >
       <motion.span
         layout

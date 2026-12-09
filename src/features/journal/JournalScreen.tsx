@@ -80,7 +80,7 @@ export function JournalScreen() {
           icon={BookOpen}
           title="Ingen baker ennå"
           text="Når du fullfører en bake i bakemodus, havner den her. Da kan du legge til bilder av skorpe og krumme, stjerner og notater."
-          action={<Button onClick={() => navigate('/bake/ny')}>Planlegg en bake</Button>}
+          action={<Button block onClick={() => navigate('/bake/ny')}>Planlegg en bake</Button>}
         />
       ) : (
         <List>
