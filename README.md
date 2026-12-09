@@ -41,7 +41,15 @@ Appen kan **ikke** varsle pålitelig når den er lukket. iOS stopper web-apper i
 1. **Kalender:** Trykk «Legg i kalenderen» på en bakeplan eller i kjøleskapsmodus. Hvert steg blir en kalenderhendelse med alarm, og den varsler alltid.
 2. **I bakemodus** går timerne med lyd og vibrasjon så lenge appen er åpen. Skjermen holdes våken. Det krever iOS 18.4 eller nyere når appen er lagt på Hjem-skjermen.
 
-## Legg appen på Hjem-skjermen (iPhone)
+## Legg appen på Hjem-skjermen
+
+Appen viser selv hvordan det gjøres, både første gang den åpnes og som et kort på I dag. Stegene tilpasses iPhone (Safari eller annen nettleser), Android og PC. På Android holder det ofte å trykke «Installer Levain». På PC vises en QR-kode du kan skanne med telefonen.
+
+**Viktig på iPhone:** Legg appen på Hjem-skjermen *før* du begynner å bruke den. Appen på Hjem-skjermen har egen lagring, så det du har lagt inn i Safari følger ikke med.
+
+**Del med andre:** Gå til Profil → «Del Levain med andre». Der får du en QR-kode som andre kan skanne med kameraet, og knapper for å dele eller kopiere lenken. Alle får sin egen tomme app, og ingen data deles.
+
+### Manuelt på iPhone
 
 1. Åpne adressen til appen i **Safari**. Det må være Safari.
 2. Trykk **Del-knappen** (firkanten med pil opp).

@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { CalendarPlus, FlaskConical, Share } from 'lucide-react';
 import { Button, cx, spring } from '@/ui';
 import { getKv, setKv } from '@/db/repo';
+import { currentPlatform } from '@/lib/install';
+import { InstallGuide } from '@/features/install/InstallGuide';
 import { seedPresets } from '@/db/seed';
 
 const SLIDES = [
@@ -21,17 +23,20 @@ const SLIDES = [
     title: 'Velg når brødet skal være ferdig',
     text: 'Appen regner baklengs og lager tidsplanen. Legg den i kalenderen, så får du påminnelser.',
   },
-  {
-    icon: Share,
-    title: 'Legg den på Hjem-skjermen',
-    text: 'I Safari: trykk Del-knappen og velg «Legg til på Hjem-skjerm». Da virker den som en vanlig app – også uten nett.',
-  },
 ];
+
+const INSTALL_SLIDE = {
+  icon: Share,
+  title: 'Legg den på Hjem-skjermen',
+  text: 'Da åpner den i fullskjerm og virker uten nett – akkurat som en vanlig app.',
+  install: true,
+};
 
 /** Ved første oppstart: legg inn grunnoppskrifter og vis en kort velkomstguide. */
 export function FirstRun() {
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
+  const [slides] = useState(() => (currentPlatform() === 'installert' ? SLIDES : [...SLIDES, INSTALL_SLIDE]));
 
   useEffect(() => {
     (async () => {
@@ -44,8 +49,8 @@ export function FirstRun() {
     await setKv('onboarded', true);
     setOpen(false);
   };
-  const last = i === SLIDES.length - 1;
-  const s = SLIDES[i];
+  const last = i === slides.length - 1;
+  const s = slides[i] as (typeof slides)[number] & { install?: boolean };
   const Icon = s.icon;
 
   return (
@@ -60,7 +65,7 @@ export function FirstRun() {
         >
           <div className="flex min-h-tap items-center justify-between">
             <div className="flex gap-1.5" aria-hidden="true">
-              {SLIDES.map((_, n) => (
+              {slides.map((_, n) => (
                 <span key={n} className={cx('h-1.5 rounded-full transition-all', n === i ? 'w-6 bg-accent' : 'w-1.5 bg-ink/20')} />
               ))}
             </div>
@@ -79,6 +84,14 @@ export function FirstRun() {
               transition={spring}
               className="flex flex-1 flex-col items-center justify-center text-center"
             >
+              {s.install ? (
+                <div className="w-full max-w-sm">
+                  <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight">{s.title}</h1>
+                  <p className="mt-2 mb-6 text-[1.0625rem] text-ink-2">{s.text}</p>
+                  <InstallGuide />
+                </div>
+              ) : (
+                <>
               {Icon ? (
                 <span className="mb-8 grid size-24 place-items-center rounded-[28px] bg-accent/15 text-accent">
                   <Icon className="size-12" strokeWidth={1.6} />
@@ -88,10 +101,12 @@ export function FirstRun() {
               )}
               <h1 className="text-[2rem] leading-tight font-bold tracking-tight">{s.title}</h1>
               <p className="mt-3 max-w-sm text-[1.0625rem] text-ink-2">{s.text}</p>
+                </>
+              )}
             </motion.div>
           </AnimatePresence>
           <Button size="lg" block onClick={() => (last ? done() : setI(i + 1))}>
-            {last ? 'Kom i gang' : i === 0 ? 'Start' : 'Neste'}
+            {last ? (s.install ? 'Ferdig' : 'Kom i gang') : i === 0 ? 'Start' : 'Neste'}
           </Button>
         </motion.div>
       )}
