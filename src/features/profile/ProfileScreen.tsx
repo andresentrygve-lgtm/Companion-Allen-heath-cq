@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { CircleHelp, Download, ShieldCheck, Upload } from 'lucide-react';
+import { CircleHelp, Download, Share2, ShieldCheck, Smartphone, Upload } from 'lucide-react';
 import { Button, Field, List, ListRow, Screen, SectionLabel, Segmented, Sheet, Stepper, useToast } from '@/ui';
 import { useSettings } from '@/app/useSettings';
 import { getKv, saveSettings, setKv } from '@/db/repo';
@@ -8,6 +8,8 @@ import { db } from '@/db/schema';
 import type { ThemeChoice } from '@/db/types';
 import { BackupError, backupFileName, exportAll, importAll, parseBackup, shareOrDownload } from '@/export/backup';
 import { longDate } from '@/lib/format';
+import { useInstall } from '@/lib/install';
+import { InstallSheet, ShareSheet } from '@/features/install/InstallCard';
 
 export function ProfileScreen() {
   const s = useSettings();
@@ -15,6 +17,8 @@ export function ProfileScreen() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [pending, setPending] = useState<{ text: string; name: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const { platform } = useInstall();
+  const [sheet, setSheet] = useState<'install' | 'share' | null>(null);
   const lastBackup = useLiveQuery(() => getKv<string>('lastBackup'), [], undefined);
   const counts = useLiveQuery(async () => ({ feedings: await db.feedings.count(), bakes: await db.bakes.count() }), []);
 
@@ -116,7 +120,14 @@ export function ProfileScreen() {
       <SectionLabel>Mer</SectionLabel>
       <List>
         <ListRow icon={CircleHelp} title="Hjelp og feilsøking" subtitle="Bulkheving, poke test, ordliste" to="/hjelp" />
+        {platform !== 'installert' && (
+          <ListRow icon={Smartphone} title="Legg på Hjem-skjermen" subtitle="Så virker den som en vanlig app" onClick={() => setSheet('install')} />
+        )}
+        <ListRow icon={Share2} title="Del Levain med andre" subtitle="QR-kode eller lenke" onClick={() => setSheet('share')} />
       </List>
+
+      <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
+      <ShareSheet open={sheet === 'share'} onClose={() => setSheet(null)} />
 
       <p className="pt-6 text-center text-[0.8125rem] text-ink-3">
         Levain {__APP_VERSION__} · laget for {s.name}

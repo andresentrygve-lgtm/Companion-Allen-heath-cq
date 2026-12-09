@@ -10,6 +10,7 @@ import { useFeedings, useStarter } from '@/features/starter/data';
 import { StatusRing } from '@/features/starter/StatusRing';
 import { FeedSheet } from '@/features/starter/FeedSheet';
 import { ActiveBakeCard, useActiveBake } from '@/features/bake/ActiveBakeCard';
+import { InstallCard } from '@/features/install/InstallCard';
 
 export function TodayScreen() {
   const settings = useSettings();
@@ -29,6 +30,7 @@ export function TodayScreen() {
       subtitle={longDate(new Date(now))}
       action={<IconButton icon={UserRound} label="Profil og innstillinger" to="/profil" />}
     >
+      <InstallCard />
       {bake && (
         <>
           <SectionLabel>{bake.status === 'aktiv' ? 'Bake i gang' : 'Neste bake'}</SectionLabel>

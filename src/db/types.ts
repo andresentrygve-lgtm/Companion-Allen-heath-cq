@@ -220,6 +220,6 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export interface KvRow {
-  key: 'settings' | 'onboarded' | 'lastBackup' | 'lastSeenVersion' | 'timers' | 'seeded';
+  key: 'settings' | 'onboarded' | 'lastBackup' | 'lastSeenVersion' | 'timers' | 'seeded' | 'installHintHidden';
   value: unknown;
 }
