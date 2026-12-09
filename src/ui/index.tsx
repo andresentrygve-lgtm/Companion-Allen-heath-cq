@@ -143,7 +143,7 @@ export function Button({ variant = 'primary', icon: Icon, block, size = 'md', cl
       whileTap={{ scale: 0.97 }}
       transition={spring}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-semibold',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap',
         'disabled:opacity-40',
         block && 'w-full',
         s,

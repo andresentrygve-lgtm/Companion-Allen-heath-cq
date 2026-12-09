@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { BookOpen, CircleHelp, FlaskConical } from 'lucide-react';
+import { BookOpen, CircleHelp } from 'lucide-react';
 import { TabBar } from './TabBar';
 import { ThemeSync } from './ThemeSync';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -11,6 +11,7 @@ import { TodayScreen } from '@/features/today/TodayScreen';
 import { RecipesScreen } from '@/features/recipes/RecipesScreen';
 import { RecipeDetail } from '@/features/recipes/RecipeDetail';
 import { BakeScreen } from '@/features/bake/BakeScreen';
+import { StarterScreen } from '@/features/starter/StarterScreen';
 import { Placeholder } from '@/features/Placeholder';
 
 const RecipeEdit = lazy(() => import('@/features/recipes/RecipeEdit').then((m) => ({ default: m.RecipeEdit })));
@@ -48,7 +49,7 @@ export default function App() {
             <Suspense fallback={<div className="min-h-dvh" />}>
               <Routes location={location}>
                 <Route path="/" element={<TodayScreen />} />
-                <Route path="/surdeig" element={<Placeholder title="Surdeig" icon={FlaskConical} text="Matingslogg, heving og estimert topp." />} />
+                <Route path="/surdeig" element={<StarterScreen />} />
                 <Route path="/bake" element={<BakeScreen />} />
                 <Route path="/ddt" element={<DdtScreen />} />
                 <Route path="/dagbok" element={<Placeholder title="Dagbok" icon={BookOpen} text="Bilder, stjerner og notater fra hver bake." />} />
