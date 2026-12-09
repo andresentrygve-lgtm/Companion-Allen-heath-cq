@@ -62,8 +62,8 @@ const DEVICES = [
 ];
 
 const THEMES = {
-  light: '#F6F1E8',
-  dark: '#14100D',
+  light: '#F4EEE4',
+  dark: '#0E0B09',
 };
 
 async function png(svg, file, size) {

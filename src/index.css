@@ -1,183 +1,153 @@
 @import 'tailwindcss';
 
-/* ---------- Designtokens ---------- */
-/* Varme nøytrale toner (mel, havre, skorpe) + én aksent: terrakotta. */
-:root {
-  --bg: #f6f1e8; /* mel */
-  --surface: #fffdf9;
-  --surface-2: #efe7da; /* havre */
-  --surface-glass: rgb(255 253 249 / 0.72);
+/*
+ * Design-tokens (samme oppsett som Elektro, men varme toner: mel, havre, skorpe).
+ * Tema settes på <html data-theme="light|dark"> av ThemeSync (System følger telefonen).
+ * Farger brukes i Tailwind som bg-bg, text-ink, text-ink-2, bg-surface, text-accent …
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4eee4; /* mel */
+  --bg-elev: #fffdf9;
+  --surface: rgb(255 252 246 / 0.74);
+  --surface-strong: rgb(255 252 246 / 0.95);
+  --line: rgb(70 45 25 / 0.1);
   --ink: #2a211b;
-  --ink-2: #5c4f44;
-  --muted: #74665a;
-  --line: rgb(42 33 27 / 0.09);
-  --accent: #a84b25; /* skorpe/terrakotta, 5.6:1 mot hvitt */
-  --accent-soft: rgb(168 75 37 / 0.12);
-  --on-accent: #fffaf4;
-  --ok: #4f6f42; /* salvie – aktiv */
-  --ok-soft: rgb(79 111 66 / 0.13);
-  --warn: #9a6512; /* rav – trenger mat */
-  --warn-soft: rgb(201 138 43 / 0.16);
-  --cold: #4d6584; /* kjøleskap */
-  --cold-soft: rgb(77 101 132 / 0.13);
-  --shadow: 0 1px 2px rgb(42 33 27 / 0.04), 0 8px 24px rgb(42 33 27 / 0.06);
-  color-scheme: light dark;
+  --ink-2: rgb(58 42 30 / 0.74);
+  --ink-3: rgb(58 42 30 / 0.5);
+  --accent: #a84b25; /* skorpe / terrakotta */
+  --accent-2: #b97a24; /* rav */
+  --accent-ink: #fff8f1;
+  --ok: #4a6b3d; /* salvie */
+  --warn: #92600f;
+  --danger: #b3261e;
+  --cold: #47607f; /* kjøleskap */
+  --glow: rgb(214 140 80 / 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14100d;
-    --surface: #1e1814;
-    --surface-2: #2a221c;
-    --surface-glass: rgb(30 24 20 / 0.72);
-    --ink: #f4ede3;
-    --ink-2: #d3c6b7;
-    --muted: #a8998a;
-    --line: rgb(244 237 227 / 0.09);
-    --accent: #e8875b;
-    --accent-soft: rgb(232 135 91 / 0.16);
-    --on-accent: #1c120c;
-    --ok: #9cc08a;
-    --ok-soft: rgb(156 192 138 / 0.14);
-    --warn: #e7b765;
-    --warn-soft: rgb(231 183 101 / 0.14);
-    --cold: #9db5d6;
-    --cold-soft: rgb(157 181 214 / 0.14);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
-  }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0b09;
+  --bg-elev: #17120f;
+  --surface: rgb(44 35 29 / 0.62);
+  --surface-strong: rgb(54 44 37 / 0.8);
+  --line: rgb(255 240 225 / 0.09);
+  --ink: #f6eee4;
+  --ink-2: rgb(245 230 215 / 0.66);
+  --ink-3: rgb(245 230 215 / 0.42);
+  --accent: #e8875b;
+  --accent-2: #e7b765;
+  --accent-ink: #1c0f08;
+  --ok: #9cc08a;
+  --warn: #e7b765;
+  --danger: #f28b82;
+  --cold: #9db5d6;
+  --glow: rgb(232 135 91 / 0.2);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
+  --color-ink-3: var(--ink-3);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
   --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
   --color-cold: var(--cold);
-  --color-cold-soft: var(--cold-soft);
-  --shadow-card: var(--shadow);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Segoe UI', Roboto,
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, 'Segoe UI', Roboto,
     system-ui, sans-serif;
-  --radius-card: 1.375rem;
+  --spacing-tap: 3.5rem; /* 56 px – minste trykkflate */
 }
 
-/* ---------- Grunnstil ---------- */
-html {
-  font-family: var(--font-sans);
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  background: var(--bg);
-  color: var(--ink);
-}
-
-/* Dynamic Type på iOS: følger tekststørrelsen hun har valgt i Innstillinger. Alt annet er i rem. */
-@supports (font: -apple-system-body) {
+@layer base {
   html {
-    font: -apple-system-body;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--bg);
+  }
+  /* Dynamic Type: følger tekststørrelsen i iPhone-innstillingene. Alle størrelser er i rem. */
+  @supports (font: -apple-system-body) {
+    html {
+      font: -apple-system-body;
+    }
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  overscroll-behavior-y: none;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Store, tynne tall: tider, temperaturer og vekter. */
-.num {
-  font-variant-numeric: tabular-nums;
-  font-weight: 200;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.title-xl {
-  font-size: 2.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.glass {
-  background: var(--surface-glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-}
-
-.pt-safe {
-  padding-top: max(env(safe-area-inset-top), 0.75rem);
-}
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ---------- Animasjoner (diskrete) ---------- */
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@layer components {
+  /* Glass-flate: blur + halvgjennomsiktig + tynn kant. */
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid var(--line);
   }
-  to {
-    opacity: 1;
-    transform: none;
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 0.75rem);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Store, tynne tall: tider, temperaturer og vekter. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+  .thin {
+    font-weight: 200;
   }
 }
-.page-in {
-  animation: page-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+/* Svak, varm glød øverst – gir dybde uten støy. */
+.app-glow {
+  background: radial-gradient(120% 60% at 50% -10%, var(--glow), transparent 60%);
 }
 
-@keyframes sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-.sheet-in {
-  animation: sheet-in 320ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.fade-in {
-  animation: fade-in 200ms ease-out both;
-}
-
-.press {
-  transition: transform 120ms ease, opacity 120ms ease, background-color 200ms ease;
-}
-.press:active {
-  transform: scale(0.97);
+/* Splash i appen tones ut når React er klar. */
+#splash.splash-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

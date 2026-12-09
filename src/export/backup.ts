@@ -1,4 +1,8 @@
-import { db as defaultDb, TABLES, type LevainDB, type TableName } from './db';
+import { db as defaultDb, type LevainDB } from '@/db/schema';
+
+/** Alle tabeller som tas med i backupen (kv inneholder innstillingene). */
+export const TABLES = ['starters', 'feedings', 'riseLogs', 'recipes', 'bakes', 'journal', 'photos', 'kv'] as const;
+export type TableName = (typeof TABLES)[number];
 
 export const BACKUP_FORMAT = 'levain-backup';
 export const BACKUP_VERSION = 1;
@@ -60,6 +64,7 @@ function deserialize(row: Record<string, unknown>): Record<string, unknown> {
   return out;
 }
 
+/** Sikkerhetskopi av alt: surdeig, logger, oppskrifter, bakster, dagbok, bilder og innstillinger. */
 export async function exportAll(d: LevainDB = defaultDb): Promise<BackupFile> {
   const tables: BackupFile['tables'] = {};
   for (const name of TABLES) {

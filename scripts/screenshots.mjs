@@ -27,6 +27,15 @@ for (const scheme of ['light', 'dark']) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // Første gang: ta bilde av velkomstguiden, og hopp så over den.
+  await page.goto(BASE + '/');
+  await page.waitForTimeout(900);
+  const skip = page.getByText('Hopp over');
+  if (await skip.count()) {
+    await page.screenshot({ path: `${out}/velkommen-${scheme}.png` });
+    await skip.click();
+    await page.waitForTimeout(400);
+  }
   for (const p of pages) {
     await page.goto(BASE + p);
     await page.waitForTimeout(700);
