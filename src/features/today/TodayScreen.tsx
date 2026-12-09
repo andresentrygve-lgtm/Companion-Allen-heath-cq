@@ -9,6 +9,7 @@ import { starterStatus } from '@/domain/starter';
 import { useFeedings, useStarter } from '@/features/starter/data';
 import { StatusRing } from '@/features/starter/StatusRing';
 import { FeedSheet } from '@/features/starter/FeedSheet';
+import { ActiveBakeCard, useActiveBake } from '@/features/bake/ActiveBakeCard';
 
 export function TodayScreen() {
   const settings = useSettings();
@@ -16,6 +17,7 @@ export function TodayScreen() {
   const now = useNow();
   const starter = useStarter();
   const feedings = useFeedings(starter?.id, 1);
+  const bake = useActiveBake();
   const [feedOpen, setFeedOpen] = useState(false);
 
   const last = feedings?.[0];
@@ -27,6 +29,13 @@ export function TodayScreen() {
       subtitle={longDate(new Date(now))}
       action={<IconButton icon={UserRound} label="Profil og innstillinger" to="/profil" />}
     >
+      {bake && (
+        <>
+          <SectionLabel>{bake.status === 'aktiv' ? 'Bake i gang' : 'Neste bake'}</SectionLabel>
+          <ActiveBakeCard bake={bake} now={now} />
+        </>
+      )}
+
       <SectionLabel>Surdeigen</SectionLabel>
       {starter && st ? (
         <Card onClick={() => navigate('/surdeig')} className="flex items-center gap-5">
@@ -61,13 +70,22 @@ export function TodayScreen() {
       )}
 
       <div className="pt-2">
-        {starter ? (
+        {bake?.status === 'aktiv' ? (
+          <Button size="lg" block onClick={() => navigate(`/bake/modus/${bake.id}`)}>
+            Fortsett bake
+          </Button>
+        ) : starter ? (
           <Button size="lg" block onClick={() => setFeedOpen(true)}>
             Matet nå
           </Button>
         ) : (
           <Button size="lg" block onClick={() => navigate('/surdeig')}>
             Kom i gang
+          </Button>
+        )}
+        {!bake && (
+          <Button variant="ghost" block className="mt-2" onClick={() => navigate('/bake/ny')}>
+            Planlegg en bake
           </Button>
         )}
       </div>

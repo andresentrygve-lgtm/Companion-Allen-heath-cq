@@ -324,7 +324,9 @@ export function Stepper({
   decimals?: number;
 }) {
   const [text, setText] = useState(fmt(value, decimals));
-  useEffect(() => setText(fmt(value, decimals)), [value, decimals]);
+  useEffect(() => {
+    setText(fmt(value, decimals));
+  }, [value, decimals]);
   const clamp = (v: number) => Math.min(max, Math.max(min, Number(v.toFixed(decimals))));
   const commit = () => {
     const v = parseFloat(text.replace(',', '.'));

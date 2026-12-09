@@ -7,6 +7,7 @@ import { ThemeSync } from './ThemeSync';
 import { UpdatePrompt } from './UpdatePrompt';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FirstRun } from '@/features/onboarding/FirstRun';
+import { TimerAlarm } from './TimerAlarm';
 import { TodayScreen } from '@/features/today/TodayScreen';
 import { RecipesScreen } from '@/features/recipes/RecipesScreen';
 import { RecipeDetail } from '@/features/recipes/RecipeDetail';
@@ -16,6 +17,10 @@ import { Placeholder } from '@/features/Placeholder';
 
 const RecipeEdit = lazy(() => import('@/features/recipes/RecipeEdit').then((m) => ({ default: m.RecipeEdit })));
 const DdtScreen = lazy(() => import('@/features/bake/DdtScreen').then((m) => ({ default: m.DdtScreen })));
+const PlanScreen = lazy(() => import('@/features/bake/PlanScreen').then((m) => ({ default: m.PlanScreen })));
+const BakeDetail = lazy(() => import('@/features/bake/BakeDetail').then((m) => ({ default: m.BakeDetail })));
+const BakeMode = lazy(() => import('@/features/bake/BakeMode').then((m) => ({ default: m.BakeMode })));
+const BakeGuideScreen = lazy(() => import('@/features/bake/BakeGuideScreen').then((m) => ({ default: m.BakeGuideScreen })));
 const ProfileScreen = lazy(() => import('@/features/profile/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
 
 export default function App() {
@@ -31,7 +36,9 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  useEffect(() => window.scrollTo(0, 0), [location.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <div className="app-glow min-h-dvh overflow-x-clip">
@@ -51,6 +58,10 @@ export default function App() {
                 <Route path="/" element={<TodayScreen />} />
                 <Route path="/surdeig" element={<StarterScreen />} />
                 <Route path="/bake" element={<BakeScreen />} />
+                <Route path="/bake/ny" element={<PlanScreen />} />
+                <Route path="/bake/stekeguide" element={<BakeGuideScreen />} />
+                <Route path="/bake/modus/:id" element={<BakeMode />} />
+                <Route path="/bake/:id" element={<BakeDetail />} />
                 <Route path="/ddt" element={<DdtScreen />} />
                 <Route path="/dagbok" element={<Placeholder title="Dagbok" icon={BookOpen} text="Bilder, stjerner og notater fra hver bake." />} />
                 <Route path="/oppskrifter" element={<RecipesScreen />} />
@@ -66,6 +77,7 @@ export default function App() {
       </AnimatePresence>
       <TabBar />
       <FirstRun />
+      <TimerAlarm />
     </div>
   );
 }
