@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* ---------- Designtokens ---------- */
+/* Varme nøytrale toner (mel, havre, skorpe) + én aksent: terrakotta. */
+:root {
+  --bg: #f6f1e8; /* mel */
+  --surface: #fffdf9;
+  --surface-2: #efe7da; /* havre */
+  --surface-glass: rgb(255 253 249 / 0.72);
+  --ink: #2a211b;
+  --ink-2: #5c4f44;
+  --muted: #74665a;
+  --line: rgb(42 33 27 / 0.09);
+  --accent: #a84b25; /* skorpe/terrakotta, 5.6:1 mot hvitt */
+  --accent-soft: rgb(168 75 37 / 0.12);
+  --on-accent: #fffaf4;
+  --ok: #4f6f42; /* salvie – aktiv */
+  --ok-soft: rgb(79 111 66 / 0.13);
+  --warn: #9a6512; /* rav – trenger mat */
+  --warn-soft: rgb(201 138 43 / 0.16);
+  --cold: #4d6584; /* kjøleskap */
+  --cold-soft: rgb(77 101 132 / 0.13);
+  --shadow: 0 1px 2px rgb(42 33 27 / 0.04), 0 8px 24px rgb(42 33 27 / 0.06);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14100d;
+    --surface: #1e1814;
+    --surface-2: #2a221c;
+    --surface-glass: rgb(30 24 20 / 0.72);
+    --ink: #f4ede3;
+    --ink-2: #d3c6b7;
+    --muted: #a8998a;
+    --line: rgb(244 237 227 / 0.09);
+    --accent: #e8875b;
+    --accent-soft: rgb(232 135 91 / 0.16);
+    --on-accent: #1c120c;
+    --ok: #9cc08a;
+    --ok-soft: rgb(156 192 138 / 0.14);
+    --warn: #e7b765;
+    --warn-soft: rgb(231 183 101 / 0.14);
+    --cold: #9db5d6;
+    --cold-soft: rgb(157 181 214 / 0.14);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-cold: var(--cold);
+  --color-cold-soft: var(--cold-soft);
+  --shadow-card: var(--shadow);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Segoe UI', Roboto,
+    system-ui, sans-serif;
+  --radius-card: 1.375rem;
+}
+
+/* ---------- Grunnstil ---------- */
+html {
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Dynamic Type på iOS: følger tekststørrelsen hun har valgt i Innstillinger. Alt annet er i rem. */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+    font-family: var(--font-sans);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Store, tynne tall: tider, temperaturer og vekter. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.title-xl {
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.glass {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Animasjoner (diskrete) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.sheet-in {
+  animation: sheet-in 320ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 200ms ease-out both;
+}
+
+.press {
+  transition: transform 120ms ease, opacity 120ms ease, background-color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
